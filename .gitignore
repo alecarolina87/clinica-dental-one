@@ -1,0 +1,15 @@
+# Archivos personales y de trabajo que NO deben publicarse
+CLAUDE.md
+INTEGRACION-AGENTES.md
+
+# Imágenes de origen (ya recortadas dentro de assets/)
+Editable Illustator-04.png
+IMG-20260612-WA0031.jpg
+
+# Sistema / editor
+Thumbs.db
+.DS_Store
+*.log
+
+# Vercel
+.vercel
