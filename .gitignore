@@ -13,3 +13,9 @@ Thumbs.db
 
 # Vercel
 .vercel
+
+# Configuración local de Claude Code (permisos de esta máquina)
+.claude/
+
+# Capturas de verificación durante el desarrollo
+.verify/

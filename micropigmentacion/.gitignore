@@ -1,0 +1,15 @@
+# Material de consulta: NO se publica
+referencia/
+
+# Archivos originales sin comprimir (respaldo local, no van a la web)
+_originales/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Deploy
+.vercel/
+
+.vercel
