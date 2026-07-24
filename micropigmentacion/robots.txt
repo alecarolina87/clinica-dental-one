@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://www.alejandraramos-studio.com/sitemap.xml
