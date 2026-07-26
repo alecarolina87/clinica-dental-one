@@ -5,6 +5,14 @@ INTEGRACION-AGENTES.md
 # Imágenes de origen (ya recortadas dentro de assets/)
 Editable Illustator-04.png
 IMG-20260612-WA0031.jpg
+assets/IMG-2026*.jpg
+
+# Material de Quick Smile: autorizaron usar los casos en la web, no republicar
+# el catálogo. Además pesa 10 MB. Se queda en local como fuente de los recortes.
+assets/casos/*.pdf
+
+# Brief del portfolio: pertenece a otro proyecto, no a esta landing
+Brief-Portfolio-Alejandra-Ramos.md
 
 # Sistema / editor
 Thumbs.db

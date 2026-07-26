@@ -4,15 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clínica Dental One | Ortodoncia invisible Quick Smile en Nuevos Ministerios, Madrid</title>
-<meta name="description" content="Primera visita gratuita en Nuevos Ministerios: diagnóstico y plan de tratamiento sin compromiso. Ortodoncia invisible Quick Smile, implantes y diseño de sonrisa. 4,9★ con más de 380 reseñas en Google.">
+<meta name="description" content="Primera visita gratuita en Nuevos Ministerios: diagnóstico y plan de tratamiento sin compromiso. Ortodoncia invisible Quick Smile, implantes y diseño de sonrisa. 4,5★ en Google con 58 opiniones.">
 <meta name="theme-color" content="#E8602A">
-<link rel="canonical" href="https://clinicadentalone.com/">
+<!-- Dominio propio en camino. Hasta entonces apunta al que sirve esta landing:
+     apuntaba a clinicadentalone.com, que es OTRA web (Netlify) y le regalaba a
+     ella todo el posicionamiento. Al comprar el dominio, cambiar estas tres
+     URLs y la del JSON-LD de más abajo. -->
+<link rel="canonical" href="https://www.blanqueamientodental-one.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://www.blanqueamientodental-one.com/">
 <meta property="og:title" content="Clínica Dental One | Ortodoncia invisible Quick Smile en Madrid">
 <meta property="og:description" content="Primera visita gratuita. Ortodoncia invisible Quick Smile, implantes y diseño de sonrisa en Nuevos Ministerios.">
-<meta property="og:image" content="https://clinicadentalone.com/assets/clinica.jpg">
+<meta property="og:image" content="https://www.blanqueamientodental-one.com/assets/clinica.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +31,8 @@
   "@context": "https://schema.org",
   "@type": "Dentist",
   "name": "Clínica Dental One",
-  "url": "https://clinicadentalone.com/",
-  "image": "https://clinicadentalone.com/assets/clinica.jpg",
+  "url": "https://www.blanqueamientodental-one.com/",
+  "image": "https://www.blanqueamientodental-one.com/assets/clinica.jpg",
   "description": "Clínica dental en Nuevos Ministerios, Madrid. Ortodoncia invisible Quick Smile, implantes, diseño de sonrisa y estética dental. Primera visita gratuita.",
   "telephone": "+34640803044",
   "email": "madrid.clinicadental1@gmail.com",
@@ -53,11 +59,6 @@
       "Carillas directas e indirectas",
       "Ortodoncia invisible Quick Smile"
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "380"
   }
 }
 </script>
@@ -165,6 +166,12 @@ h4{font-family:var(--font-body);color:var(--gray-900)}
 
 /* la firma tipográfica: palabra clave en itálica naranja */
 em.key{font-style:italic;color:var(--orange);font-weight:600}
+
+/* Visible solo para lectores de pantalla */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0
+}
 
 /* ============================================================
    4. BOTONES
@@ -320,6 +327,172 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
 .qs__stat span{display:block;font-size:.87rem;color:var(--gray-600);margin-top:.4rem}
 
 /* ============================================================
+   8b. RESULTADOS · COMPARADOR ANTES / DESPUÉS
+   ============================================================ */
+.casos__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+
+/* El control real es el <input type=range> que va encima: así el comparador
+   funciona con teclado y lo anuncian los lectores de pantalla. El círculo y la
+   línea son decoración que sigue a su valor. */
+.ba{
+  /* 1,45 es la proporción de las fotos clínicas: si se fuerza a 4/3 el recorte
+     se come los laterales de la boca. */
+  position:relative;aspect-ratio:1.45;overflow:hidden;
+  border-radius:var(--r-lg);box-shadow:var(--sh);
+  background:var(--gray-100);
+  --pos:50%;
+}
+.ba__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.ba__img--antes{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+
+.ba__label{
+  position:absolute;top:1rem;z-index:2;
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:.35rem .8rem;border-radius:var(--r-full);
+  background:rgba(26,26,26,.62);color:#fff;backdrop-filter:blur(4px);
+  pointer-events:none;transition:opacity .25s var(--ease)
+}
+.ba__label--antes{left:1rem}
+.ba__label--despues{right:1rem;background:var(--orange-cta)}
+
+/* Línea y tirador: puramente visuales, siguen a --pos */
+.ba__line{
+  position:absolute;top:0;bottom:0;left:var(--pos);width:3px;
+  transform:translateX(-50%);background:#fff;box-shadow:0 0 12px rgba(26,26,26,.45);
+  z-index:2;pointer-events:none
+}
+.ba__knob{
+  position:absolute;top:50%;left:var(--pos);z-index:3;
+  width:52px;height:52px;transform:translate(-50%,-50%);
+  border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(26,26,26,.3);
+  display:grid;place-items:center;pointer-events:none
+}
+.ba__knob svg{width:22px;height:22px;color:var(--orange-cta)}
+
+/* El range ocupa todo el comparador, invisible. El thumb es alto y ancho para
+   que se pueda arrastrar desde casi cualquier punto de la imagen. */
+.ba__range{
+  position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;
+  -webkit-appearance:none;appearance:none;background:transparent;
+  cursor:ew-resize;touch-action:pan-y
+}
+.ba__range::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:100vh;background:transparent;cursor:ew-resize}
+.ba__range::-moz-range-thumb{width:64px;height:1000px;border:0;background:transparent;cursor:ew-resize}
+.ba__range:focus-visible{outline:3px solid var(--orange-cta);outline-offset:3px;border-radius:var(--r-lg)}
+
+.caso__pie{margin-top:.9rem;font-size:.88rem;color:var(--gray-400);text-align:center}
+.casos__aviso{
+  margin-top:2.2rem;padding:1rem 1.2rem;border-radius:var(--r);
+  background:var(--gray-100);border-left:3px solid var(--gray-200);
+  font-size:.84rem;color:var(--gray-400);max-width:46rem;margin-inline:auto;text-align:center
+}
+
+@media (hover:hover){
+  .ba:hover .ba__label{opacity:.35}
+}
+@media (prefers-reduced-motion:reduce){
+  .ba__label{transition:none}
+}
+
+/* ============================================================
+   8d. TEST "¿ES PARA TI?"
+   ============================================================ */
+.test{
+  max-width:42rem;margin-inline:auto;background:var(--white);
+  border-radius:var(--r-lg);box-shadow:var(--sh);padding:2.2rem 2rem 2rem
+}
+.test__barra{height:5px;border-radius:var(--r-full);background:var(--gray-200);overflow:hidden}
+.test__barra span{
+  display:block;height:100%;width:25%;border-radius:var(--r-full);
+  background:var(--orange-cta);transition:width .35s var(--ease)
+}
+.test__paso{
+  margin-top:.85rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--gray-400)
+}
+
+.test__q{border:0;padding:0;margin:0;display:none}
+.test__q.is-on{display:block}
+.test__q legend{
+  font-family:var(--font-display);font-size:clamp(1.25rem,2.6vw,1.6rem);
+  font-weight:700;color:var(--gray-900);margin:.5rem 0 1.3rem;line-height:1.3
+}
+
+.opt{display:block;margin-bottom:.7rem;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:0;height:0}
+.opt span{
+  display:block;padding:.9rem 1.1rem;border-radius:var(--r);
+  background:var(--gray-50);box-shadow:inset 0 0 0 1.5px var(--gray-200);
+  font-size:.97rem;color:var(--gray-900);
+  transition:box-shadow .2s var(--ease),background .2s var(--ease)
+}
+.opt:hover span{background:var(--orange-pale);box-shadow:inset 0 0 0 1.5px var(--orange-mid)}
+/* El foco tiene que verse: mucha gente recorre este test con el teclado */
+.opt input:focus-visible+span{outline:3px solid var(--orange-cta);outline-offset:2px}
+.opt input:checked+span{background:var(--orange-pale);box-shadow:inset 0 0 0 2px var(--orange-cta)}
+
+.test__fin{text-align:center}
+.test__fin h3{font-size:1.45rem;margin-bottom:.7rem}
+.test__fin>p{font-size:1rem;margin-bottom:1.5rem}
+.test__nota{font-size:.82rem;color:var(--gray-400);margin-top:1.1rem}
+.test__reset{
+  margin-top:1rem;background:none;border:0;padding:.4rem;cursor:pointer;
+  font-family:var(--font-body);font-size:.86rem;color:var(--gray-400);
+  text-decoration:underline;text-underline-offset:3px
+}
+.test__reset:hover{color:var(--orange-cta)}
+.test__atras{
+  margin-top:.6rem;background:none;border:0;padding:.4rem 0;cursor:pointer;
+  font-family:var(--font-body);font-size:.86rem;color:var(--gray-400)
+}
+.test__atras:hover{color:var(--orange-cta)}
+.test__atras[hidden]{display:none}
+
+/* ============================================================
+   8c. COMPARATIVA QUICK SMILE VS BRACKETS
+   ============================================================ */
+.vs__wrap{max-width:56rem;margin-inline:auto}
+.vs{width:100%;border-collapse:separate;border-spacing:0;text-align:left}
+.vs th,.vs td{padding:1.05rem 1.15rem;vertical-align:top}
+.vs thead th{
+  font-family:var(--font-body);font-size:.98rem;font-weight:600;
+  color:var(--gray-900);text-align:center;padding-bottom:.9rem
+}
+.vs thead th:first-child{width:26%}
+.vs__marca{display:block;font-family:var(--font-display);font-size:1.15rem;color:var(--orange-cta)}
+.vs__marca--otro{color:var(--gray-400)}
+
+.vs tbody th{
+  font-weight:600;font-size:.93rem;color:var(--gray-900);
+  border-top:1px solid var(--gray-200)
+}
+.vs tbody td{font-size:.92rem;color:var(--gray-600);border-top:1px solid var(--gray-200)}
+
+/* La columna de Quick Smile va teñida de arriba abajo para que se lea como
+   la recomendada sin necesidad de decirlo. */
+.vs__col{background:var(--orange-pale)}
+.vs thead .vs__col{border-radius:var(--r) var(--r) 0 0}
+.vs tbody tr:last-child .vs__col{border-radius:0 0 var(--r) var(--r)}
+
+.vs__dato{display:flex;gap:.5rem;align-items:flex-start}
+.vs__dato svg{width:17px;height:17px;flex-shrink:0;margin-top:.15rem}
+.vs__si svg{color:var(--orange-cta)}
+.vs__no svg{color:var(--gray-400)}
+
+/* La fila que ganan los brackets. Va en blanco y no en gris porque la sección
+   ya es gris y se perdía. Sin esta fila la tabla se lee como publicidad y deja
+   de creerse el resto. */
+.vs__gana-otro td:not(.vs__col),.vs__gana-otro th{background:var(--white)}
+.vs__gana-otro th{border-radius:var(--r-sm) 0 0 var(--r-sm)}
+.vs__gana-otro td:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
+.vs__gana-otro .vs__si svg{color:var(--gray-900)}
+
+.vs__pie{
+  margin-top:1.6rem;font-size:.84rem;color:var(--gray-400);
+  text-align:center;max-width:44rem;margin-inline:auto
+}
+
+/* ============================================================
    9. TRATAMIENTOS
    ============================================================ */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
@@ -365,12 +538,23 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
    11. LA CLÍNICA
    ============================================================ */
 .clinic{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.clinic__media{display:grid;gap:1.1rem}
 .clinic__photo{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh)}
 .clinic__photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* La doctora baja aquí desde el hero: en el hero competía con el tratamiento,
+   y aquí hace lo que mejor sabe hacer, que es dar confianza. */
+.doc{
+  display:flex;align-items:center;gap:1.05rem;
+  background:var(--gray-100);border-radius:var(--r);padding:.9rem 1.15rem
+}
+/* Usa un recorte cuadrado ya centrado en la cara: la foto original es de cuerpo
+   entero y al reducirla a un círculo pequeño la doctora se veía diminuta. */
+.doc img{width:78px;height:78px;flex-shrink:0;border-radius:50%;object-fit:cover}
+.doc b{display:block;font-size:1rem;color:var(--gray-900)}
+.doc small{display:block;font-size:.85rem;color:var(--gray-400);margin-top:.15rem}
 .clinic h2{font-size:clamp(1.8rem,3.8vw,2.6rem);margin-bottom:1.1rem}
 .clinic p+p{margin-top:1rem}
-.clinic__sign{margin-top:1.6rem;font-family:var(--font-display);font-style:italic;font-size:1.05rem;color:var(--gray-900)}
-.clinic__sign span{display:block;font-family:var(--font-body);font-style:normal;font-size:.82rem;color:var(--gray-400);letter-spacing:.06em;text-transform:uppercase;margin-top:.2rem}
 .creds{display:grid;gap:.8rem;margin-top:1.8rem}
 .cred{display:flex;align-items:flex-start;gap:.7rem;font-size:.95rem;color:var(--gray-900)}
 .cred svg{width:19px;height:19px;color:var(--orange-cta);flex-shrink:0;margin-top:.25rem}
@@ -609,9 +793,10 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
    ============================================================ */
 @media (max-width:1024px){
   .hero__grid,.qs__grid,.clinic,.book{grid-template-columns:1fr;gap:3rem}
-  .clinic__photo{order:-1}
+  .clinic__media{order:-1}
   .cards,.tst-grid,.steps{grid-template-columns:repeat(2,1fr)}
   .steps .step:last-child{grid-column:1/-1}
+  .casos__grid{gap:1.5rem}
   .footer__grid{grid-template-columns:1fr 1fr;gap:2.5rem 2rem}
   .hero__media{max-width:440px;margin-inline:auto}
 }
@@ -645,8 +830,30 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
 }
 
 @media (max-width:640px){
-  .cards,.tst-grid,.steps{grid-template-columns:1fr}
+  .cards,.tst-grid,.steps,.casos__grid{grid-template-columns:1fr}
   .steps .step:last-child{grid-column:auto}
+  .ba__knob{width:44px;height:44px}
+  .ba__knob svg{width:19px;height:19px}
+
+  /* La tabla se convierte en fichas apiladas: en móvil una tabla de 3 columnas
+     obliga a hacer scroll lateral y se deja de leer. El nombre de cada opción
+     pasa a rotulillo encima del dato, con data-marca. */
+  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto}
+  .vs thead{display:none}
+  .vs tbody tr{
+    background:var(--white);border:1px solid var(--gray-200);
+    border-radius:var(--r);padding:.5rem .3rem;margin-bottom:1rem
+  }
+  .vs tbody th{border-top:0;font-size:1.02rem;padding-bottom:.35rem}
+  .vs tbody td{border-top:0;padding-block:.4rem}
+  .vs tbody td::before{
+    content:attr(data-marca);display:block;margin-bottom:.15rem;
+    font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--gray-400)
+  }
+  .vs tbody td.vs__col::before{color:var(--orange-deep)}
+  .vs__col,.vs tbody tr:last-child .vs__col{border-radius:var(--r-sm)}
+  .vs__gana-otro{background:var(--white)}
   .qs__stats{grid-template-columns:1fr 1fr}
   .footer__grid{grid-template-columns:1fr;gap:2.2rem}
   .footer__bottom{flex-direction:column;text-align:center}
@@ -678,11 +885,12 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
 
     <nav class="nav" id="nav" aria-label="Navegación principal">
       <a href="#quicksmile" class="nav__link">Quick Smile</a>
+      <a href="#resultados" class="nav__link">Resultados</a>
       <a href="#tratamientos" class="nav__link">Tratamientos</a>
       <a href="#clinica" class="nav__link">La clínica</a>
       <a href="#opiniones" class="nav__link">Opiniones</a>
       <a href="#faq" class="nav__link">Preguntas</a>
-      <a href="#reservar" class="btn btn--cta btn--sm">Reserva tu cita</a>
+      <a href="#reservar" class="btn btn--cta btn--sm">Pide tu estudio gratis</a>
     </nav>
 
     <div class="header__end">
@@ -690,7 +898,7 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.8a2 2 0 0 1 1.7 2z"/></svg>
         640 80 30 44
       </a>
-      <a href="#reservar" class="btn btn--cta btn--sm">Reserva tu cita</a>
+      <a href="#reservar" class="btn btn--cta btn--sm">Pide tu estudio gratis</a>
       <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
@@ -706,44 +914,45 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
   <div class="wrap hero__grid">
     <div>
       <p class="hero__rating" data-reveal>
-        <span class="stars" role="img" aria-label="Valoración 4,9 sobre 5">
+        <span class="stars" role="img" aria-label="Valoración 4,5 sobre 5 en Google">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><defs><linearGradient id="star-hero"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path fill="url(#star-hero)" stroke="currentColor" stroke-width="1.4" d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg>
         </span>
-        <span><b>4,9</b> · más de 380 reseñas en Google</span>
+        <span><b>4,5</b> · 58 opiniones en Google</span>
       </p>
 
-      <h1 data-reveal data-d="1">Sonrisas <em class="key">saludables</em> comienzan aquí</h1>
+      <h1 data-reveal data-d="1">Ortodoncia <em class="key">invisible</em> en Nuevos Ministerios</h1>
 
       <p class="hero__sub" data-reveal data-d="2">
-        Odontología cercana en Nuevos Ministerios. Tu primera visita es gratuita:
-        te explicamos qué necesitas de verdad y te damos el presupuesto antes de empezar.
+        Férulas transparentes Quick Smile, planificadas digitalmente antes de fabricar
+        la primera. Tu estudio es gratuito: te decimos si eres candidata y cuánto costaría
+        antes de que decidas nada.
       </p>
 
       <div class="hero__actions" data-reveal data-d="3">
         <a href="#reservar" class="btn btn--cta">
-          Reserva tu visita gratuita
+          Pide tu estudio gratis
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#quicksmile" class="btn btn--ghost">Ortodoncia invisible Quick Smile</a>
+        <a href="#resultados" class="btn btn--ghost">Ver resultados reales</a>
       </div>
 
       <p class="hero__note" data-reveal data-d="4">Sin coste · Sin compromiso · Te confirmamos por WhatsApp</p>
     </div>
 
     <div class="hero__media" data-reveal data-d="2">
-      <img class="hero__img" src="assets/dra-emilce-gonzalez.jpg"
-           alt="La Dra. Emilce González, directora médica de Clínica Dental One, en el gabinete de la clínica"
-           width="1126" height="2000" fetchpriority="high">
+      <img class="hero__img" src="assets/hero-quicksmile.jpg"
+           alt="La doctora revisa en una tablet la planificación digital en 3D del movimiento de los dientes"
+           width="1000" height="1250" fetchpriority="high">
 
       <div class="card-float card-float--doc">
         <span class="card-float__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
         </span>
-        <span><strong>Dra. Emilce González</strong><small>Directora médica</small></span>
+        <span><strong>Centro autorizado</strong><small>Quick Smile</small></span>
       </div>
 
       <div class="card-float card-float--free">
@@ -810,7 +1019,7 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
       </div>
 
       <a href="#reservar" class="btn btn--cta" data-reveal data-d="4">
-        Pide tu estudio Quick Smile gratis
+        Pide tu estudio gratis
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
 
@@ -832,6 +1041,185 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
       <div class="qs__stat" data-reveal data-d="4">
         <b>6–8</b><span>semanas entre revisiones</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ RESULTADOS · ANTES Y DESPUÉS ══════════════ -->
+<section class="section" id="resultados">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">Resultados</span>
+      <h2>Mira el cambio <em class="key">tú misma</em></h2>
+      <p>Arrastra el círculo para ver el antes y el después de casos reales tratados con Quick Smile.</p>
+    </div>
+
+    <div class="casos__grid">
+      <figure class="caso" data-reveal>
+        <div class="ba">
+          <img class="ba__img ba__img--despues" src="assets/casos/caso-01-despues.jpg"
+               alt="La misma boca tras 12 alineadores: los dientes han nivelado y la mordida cierra de forma regular" width="1200" height="831" loading="lazy">
+          <img class="ba__img ba__img--antes" src="assets/casos/caso-01-antes.jpg"
+               alt="Boca antes del tratamiento, con los dientes desnivelados y la mordida abierta por detrás" width="1200" height="831" loading="lazy">
+          <span class="ba__label ba__label--antes">Antes</span>
+          <span class="ba__label ba__label--despues">Después</span>
+          <span class="ba__line" aria-hidden="true"></span>
+          <span class="ba__knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
+          </span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" step="0.1"
+                 aria-label="Comparar el antes y el después del primer caso">
+        </div>
+        <figcaption class="caso__pie">Nivelación de la mordida posterior · 12 alineadores, 6 meses</figcaption>
+      </figure>
+
+      <figure class="caso" data-reveal data-d="1">
+        <div class="ba">
+          <img class="ba__img ba__img--despues" src="assets/casos/caso-02-despues.jpg"
+               alt="La misma sonrisa al terminar el tratamiento, con todos los dientes alineados en la arcada" width="1200" height="828" loading="lazy">
+          <img class="ba__img ba__img--antes" src="assets/casos/caso-02-antes.jpg"
+               alt="Sonrisa antes del tratamiento, con apiñamiento severo y los caninos fuera de la arcada" width="1200" height="828" loading="lazy">
+          <span class="ba__label ba__label--antes">Antes</span>
+          <span class="ba__label ba__label--despues">Después</span>
+          <span class="ba__line" aria-hidden="true"></span>
+          <span class="ba__knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
+          </span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" step="0.1"
+                 aria-label="Comparar el antes y el después del segundo caso">
+        </div>
+        <figcaption class="caso__pie">Apiñamiento severo con caninos fuera de arcada · 27 meses</figcaption>
+      </figure>
+    </div>
+
+    <p class="casos__aviso" data-reveal>
+      Casos clínicos documentados por <strong>Quick Smile</strong> y reproducidos con su
+      autorización. Cada boca es distinta: la duración y el resultado dependen siempre
+      de tu diagnóstico.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════ TEST ¿ES PARA TI? ══════════════ -->
+<section class="section section--pale" id="candidata">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">30 segundos</span>
+      <h2>¿Es Quick Smile <em class="key">para ti</em>?</h2>
+      <p>Cuatro preguntas rápidas. Al final te decimos qué paso viene después, sin compromiso.</p>
+    </div>
+
+    <div class="test" data-reveal data-d="1">
+      <div class="test__barra" aria-hidden="true"><span id="testBarra"></span></div>
+      <p class="test__paso" id="testPaso" role="status">Pregunta 1 de 4</p>
+
+      <form id="testForm">
+        <fieldset class="test__q is-on" data-q="1">
+          <legend>¿Qué te gustaría cambiar de tu sonrisa?</legend>
+          <label class="opt"><input type="radio" name="q1" value="Dientes torcidos o apiñados"><span>Tengo los dientes torcidos o apiñados</span></label>
+          <label class="opt"><input type="radio" name="q1" value="Espacios entre los dientes"><span>Tengo espacios entre los dientes</span></label>
+          <label class="opt"><input type="radio" name="q1" value="La forma en que muerde"><span>No me encaja bien la mordida</span></label>
+          <label class="opt"><input type="radio" name="q1" value="No lo tiene claro"><span>No sabría decirlo, quiero que me lo miren</span></label>
+        </fieldset>
+
+        <fieldset class="test__q" data-q="2">
+          <legend>¿Cómo están tus encías y tus dientes ahora mismo?</legend>
+          <label class="opt"><input type="radio" name="q2" value="Sanos, sin nada pendiente"><span>Bien, no tengo nada pendiente</span></label>
+          <label class="opt"><input type="radio" name="q2" value="Tiene algo pendiente (caries, encías o movilidad)"><span>Tengo alguna caries, las encías delicadas o algún diente que se mueve</span></label>
+          <label class="opt"><input type="radio" name="q2" value="No lo sabe, hace tiempo que no va al dentista"><span>No lo sé, hace tiempo que no voy al dentista</span></label>
+        </fieldset>
+
+        <fieldset class="test__q" data-q="3">
+          <legend>¿Has llevado ortodoncia antes?</legend>
+          <label class="opt"><input type="radio" name="q3" value="Nunca"><span>No, nunca</span></label>
+          <label class="opt"><input type="radio" name="q3" value="Sí, y los dientes se han vuelto a mover"><span>Sí, pero los dientes se me han vuelto a mover</span></label>
+          <label class="opt"><input type="radio" name="q3" value="Sí, y quedó bien"><span>Sí, y quedé contenta</span></label>
+        </fieldset>
+
+        <fieldset class="test__q" data-q="4">
+          <legend>¿Para cuándo te gustaría empezar?</legend>
+          <label class="opt"><input type="radio" name="q4" value="Cuanto antes"><span>Cuanto antes</span></label>
+          <label class="opt"><input type="radio" name="q4" value="En los próximos meses"><span>En los próximos meses</span></label>
+          <label class="opt"><input type="radio" name="q4" value="Solo se está informando"><span>De momento solo me estoy informando</span></label>
+        </fieldset>
+      </form>
+
+      <button type="button" class="test__atras" id="testAtras" hidden>← Volver a la anterior</button>
+
+      <div class="test__fin" id="testFin" hidden>
+        <h3 id="testTitulo"></h3>
+        <p id="testTexto"></p>
+        <a class="btn btn--wa" id="testWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>
+          Enviar mis respuestas y pedir el estudio
+        </a>
+        <p class="test__nota">
+          Esto no es un diagnóstico. Solo la doctora puede confirmarlo, y lo hace en el
+          estudio, que es gratuito y sin compromiso.
+        </p>
+        <button type="button" class="test__reset" id="testReset">Volver a empezar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ COMPARATIVA ══════════════ -->
+<section class="section section--gray" id="comparativa">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">La comparación</span>
+      <h2>Quick Smile o brackets: <em class="key">qué te conviene</em></h2>
+      <p>Las dos cosas funcionan. La diferencia está en cómo se vive el año que dura el tratamiento.</p>
+    </div>
+
+    <div class="vs__wrap" data-reveal data-d="1">
+      <table class="vs">
+        <caption class="sr-only">Comparación entre la ortodoncia invisible Quick Smile y los brackets tradicionales</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Aspecto a comparar</span></th>
+            <th scope="col" class="vs__col"><span class="vs__marca">Quick Smile</span>Férulas transparentes</th>
+            <th scope="col"><span class="vs__marca vs__marca--otro">Brackets</span>Ortodoncia fija</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Se nota al hablar</th>
+            <td class="vs__col" data-marca="Quick Smile"><span class="vs__dato vs__si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No, son transparentes</span></td>
+            <td data-marca="Brackets"><span class="vs__dato vs__no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Sí, se ven</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Comer</th>
+            <td class="vs__col" data-marca="Quick Smile"><span class="vs__dato vs__si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Te las quitas y comes de todo</span></td>
+            <td data-marca="Brackets"><span class="vs__dato vs__no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Hay alimentos que hay que evitar</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Higiene diaria</th>
+            <td class="vs__col" data-marca="Quick Smile"><span class="vs__dato vs__si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Te cepillas como siempre</span></td>
+            <td data-marca="Brackets"><span class="vs__dato vs__no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Necesita más tiempo y utensilios</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Revisiones</th>
+            <td class="vs__col" data-marca="Quick Smile"><span class="vs__dato vs__si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Cada 6-8 semanas</span></td>
+            <td data-marca="Brackets"><span class="vs__dato vs__no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Más frecuentes, para ir ajustando</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Molestias</th>
+            <td class="vs__col" data-marca="Quick Smile"><span class="vs__dato vs__si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Presión los primeros días de cada férula</span></td>
+            <td data-marca="Brackets"><span class="vs__dato vs__no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Rozaduras hasta acostumbrarse</span></td>
+          </tr>
+          <tr class="vs__gana-otro">
+            <th scope="row">Casos muy complejos</th>
+            <td class="vs__col" data-marca="Quick Smile"><span class="vs__dato vs__no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Puede que no seas candidata</span></td>
+            <td data-marca="Brackets"><span class="vs__dato vs__si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><strong>Siguen siendo la mejor opción</strong></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="vs__pie">
+        Por eso la primera visita es un estudio, no una venta: si tu caso se resuelve mejor
+        de otra forma, te lo decimos.
+      </p>
     </div>
   </div>
 </section>
@@ -904,7 +1292,7 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
 
     <div class="cards__foot" data-reveal>
       <p>¿No sabes qué necesitas? Te lo decimos en la primera visita, que es gratuita.</p>
-      <a href="#reservar" class="btn btn--cta">Reserva tu visita gratuita</a>
+      <a href="#reservar" class="btn btn--cta">Pide tu estudio gratis</a>
     </div>
   </div>
 </section>
@@ -996,20 +1384,28 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
         </div>
         <div class="cred" data-reveal data-d="4">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Urgencias y seguimiento con el mismo equipo
+          Seguimiento con el mismo equipo de principio a fin
         </div>
       </div>
 
-      <p class="clinic__sign" data-reveal>
-        «Prefiero que salgas sabiendo lo que tienes, aunque no necesites nada.»
-        <span>Dra. Emilce González</span>
-      </p>
     </div>
 
-    <div class="clinic__photo" data-reveal data-d="1">
-      <img src="assets/clinica.jpg"
-           alt="Fachada de Clínica Dental One en Calle Aviador Zorita 5, Madrid"
-           width="1178" height="537" loading="lazy">
+    <div class="clinic__media" data-reveal data-d="1">
+      <div class="clinic__photo">
+        <img src="assets/clinica.jpg"
+             alt="Fachada de Clínica Dental One en Calle Aviador Zorita 5, Madrid"
+             width="1178" height="537" loading="lazy">
+      </div>
+
+      <figure class="doc">
+        <img src="assets/dra-emilce-retrato.jpg"
+             alt="La Dra. Emilce González, directora médica de Clínica Dental One"
+             width="440" height="440" loading="lazy">
+        <figcaption>
+          <b>Dra. Emilce González</b>
+          <small>Directora médica · Dirige personalmente cada tratamiento</small>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1047,7 +1443,7 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
   <div class="wrap">
     <div class="head" data-reveal>
       <span class="eyebrow">Opiniones reales</span>
-      <h2>Más de 380 reseñas. <em class="key">4,9 estrellas.</em></h2>
+      <h2>58 opiniones en Google. <em class="key">4,5 estrellas.</em></h2>
       <p>Todas las opiniones de esta página están publicadas en Google por pacientes reales. Puedes leerlas allí.</p>
     </div>
 
@@ -1104,12 +1500,12 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
     <div class="gbar" data-reveal>
       <div class="gbar__i">
         <span class="stars" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="star-gbar"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path fill="url(#star-gbar)" stroke="currentColor" stroke-width="1.4" d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg>
         </span>
-        <span><b>4,9</b> en Google</span>
+        <span><b>4,5</b> en Google</span>
       </div>
       <span class="gbar__div" aria-hidden="true"></span>
-      <div class="gbar__i"><span>Más de <b>380</b> reseñas</span></div>
+      <div class="gbar__i"><span><b>58</b> opiniones</span></div>
       <span class="gbar__div" aria-hidden="true"></span>
       <div class="gbar__i">
         <a href="https://www.google.com/search?q=Cl%C3%ADnica+Dental+One+Opiniones" target="_blank" rel="noopener">Léelas todas en Google</a>
@@ -1233,7 +1629,6 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
                 <option>Blanqueamiento dental</option>
                 <option>Estética dental</option>
                 <option>Limpieza y prevención</option>
-                <option>Urgencia dental</option>
                 <option>Aún no lo sé, quiero que me orienten</option>
               </select>
               <span class="err">Selecciona el tratamiento que te interesa.</span>
@@ -1316,7 +1711,7 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.8a2 2 0 0 1 1.7 2z"/></svg>
             </span>
             <div>
-              <b>Teléfono y urgencias</b>
+              <b>Teléfono y email</b>
               <a href="tel:+34640803044">+34 640 80 30 44</a><br>
               <a href="mailto:madrid.clinicadental1@gmail.com">madrid.clinicadental1@gmail.com</a>
             </div>
@@ -1383,7 +1778,7 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
           <li>Lunes – Viernes <span>9:00 – 20:00</span></li>
           <li>Sábado <span>9:00 – 14:00</span></li>
           <li>Domingo <span>Cerrado</span></li>
-          <li style="margin-top:1.3rem"><a href="#reservar" class="btn btn--cta btn--sm btn--block">Reserva tu cita</a></li>
+          <li style="margin-top:1.3rem"><a href="#reservar" class="btn btn--cta btn--sm btn--block">Pide tu estudio gratis</a></li>
         </ul>
       </div>
     </div>
@@ -1447,6 +1842,18 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
     reveals.forEach(el => io.observe(el));
   }
 
+  /* ── Comparador antes / después ──
+     El <input type=range> es el control real: mueve --pos y con él la imagen
+     recortada, la línea y el tirador. Así el comparador ya funciona con teclado
+     y con lector de pantalla sin escribir nada específico para ello. */
+  document.querySelectorAll('.ba').forEach(ba => {
+    const range = ba.querySelector('.ba__range');
+    if (!range) return;
+    const sync = () => ba.style.setProperty('--pos', range.value + '%');
+    range.addEventListener('input', sync);
+    sync();
+  });
+
   /* ── Fecha mínima: hoy ── */
   const fecha = document.getElementById('fecha');
   if (fecha) fecha.min = new Date().toISOString().split('T')[0];
@@ -1488,6 +1895,89 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
   });
 
   const WA_NUMERO = '34640803044';
+
+  /* ── Test "¿Es Quick Smile para ti?" ──
+     Nunca dice que alguien sea candidato: eso es un diagnóstico y lo hace la
+     doctora. El test ordena lo que cuenta la persona, le dice cuál es el paso
+     siguiente y le manda las respuestas ya escritas por WhatsApp, con su propio
+     Origen para que los futuros agentes puedan enrutarlo. */
+  (() => {
+    const form = document.getElementById('testForm');
+    if (!form) return;
+
+    const pasos  = [...form.querySelectorAll('.test__q')];
+    const barra  = document.getElementById('testBarra');
+    const rotulo = document.getElementById('testPaso');
+    const fin    = document.getElementById('testFin');
+    const atras  = document.getElementById('testAtras');
+    const total  = pasos.length;
+    let actual = 0;
+
+    const pintar = () => {
+      pasos.forEach((p, i) => p.classList.toggle('is-on', i === actual));
+      barra.style.width = `${((actual + 1) / total) * 100}%`;
+      rotulo.textContent = `Pregunta ${actual + 1} de ${total}`;
+      atras.hidden = actual === 0;
+      // El foco va al primer radio para que se pueda seguir sin ratón
+      pasos[actual].querySelector('input')?.focus({ preventScroll: true });
+    };
+
+    const respuestas = () => pasos.map((p, i) => {
+      const m = form.querySelector(`input[name="q${i + 1}"]:checked`);
+      return { pregunta: p.querySelector('legend').textContent.trim(), valor: m ? m.value : '—' };
+    });
+
+    const terminar = () => {
+      const r = respuestas();
+      const pendiente = r[1].valor.startsWith('Tiene algo pendiente');
+      const sinRevision = r[1].valor.startsWith('No lo sabe');
+
+      let titulo, texto;
+      if (pendiente) {
+        titulo = 'Primero lo otro, y después los alineadores';
+        texto = 'Los alineadores necesitan encías y dientes sanos para trabajar. Si hay ' +
+                'algo pendiente se trata antes, y muchas veces se resuelve en una o dos ' +
+                'visitas. En el estudio te decimos qué hace falta y en qué orden.';
+      } else if (sinRevision) {
+        titulo = 'Empezamos por una revisión';
+        texto = 'La primera visita incluye la revisión y el estudio de ortodoncia, así que ' +
+                'sales sabiendo cómo está tu boca y si los alineadores son el camino. Sin coste.';
+      } else {
+        titulo = 'Lo que cuentas encaja con lo que trata Quick Smile';
+        texto = 'Apiñamiento, espacios y problemas de mordida son justo lo que corrigen estos ' +
+                'alineadores. El siguiente paso es el estudio: la doctora lo confirma, te dice ' +
+                'cuánto duraría y cuánto costaría antes de que decidas nada.';
+      }
+
+      document.getElementById('testTitulo').textContent = titulo;
+      document.getElementById('testTexto').textContent = texto;
+
+      const lineas = ['Hola, he hecho el test de la web y me gustaría pedir el estudio.', ''];
+      r.forEach(x => lineas.push(`${x.pregunta} ${x.valor}`));
+      lineas.push('', 'Origen: test de candidatura');
+      document.getElementById('testWa').href =
+        `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(lineas.join('\n'))}`;
+
+      form.hidden = true;
+      atras.hidden = true;
+      fin.hidden = false;
+      barra.style.width = '100%';
+      rotulo.textContent = 'Test completado';
+    };
+
+    form.addEventListener('change', e => {
+      if (e.target.type !== 'radio') return;
+      if (actual < total - 1) { actual++; pintar(); } else { terminar(); }
+    });
+
+    atras.addEventListener('click', () => { if (actual > 0) { actual--; pintar(); } });
+
+    document.getElementById('testReset').addEventListener('click', () => {
+      form.reset(); form.hidden = false; fin.hidden = true; actual = 0; pintar();
+    });
+
+    barra.style.width = `${(1 / total) * 100}%`;
+  })();
 
   /* Fecha ISO → «12 de marzo de 2026», para que el mensaje se lea bien. */
   const fechaLegible = iso => {
