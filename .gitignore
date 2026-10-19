@@ -27,3 +27,9 @@ Thumbs.db
 
 # Capturas de verificación durante el desarrollo
 .verify/
+.env*
+
+# El repositorio es público: material de trabajo, fotos de pacientes y costes solo en local
+contenido-final/
+casos-reales/
+*.xlsx

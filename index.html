@@ -301,6 +301,43 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
 .card-float--free{top:1.8rem;right:-1.6rem;animation-delay:-2.7s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
+/* Hero v2: foto principal en arco sobre fondo coral + planificación 3D superpuesta */
+.hero::after{
+  content:"";position:absolute;left:-10%;bottom:-30%;width:42vw;height:42vw;max-width:520px;max-height:520px;
+  background:radial-gradient(circle,rgba(232,96,42,.08) 0%,transparent 70%);border-radius:50%;pointer-events:none;
+}
+.hero__media{padding:1.25rem 1.5rem 2rem 2.75rem}
+.hero__media::before{
+  content:"";position:absolute;z-index:0;top:0;right:0;bottom:.75rem;left:18%;
+  background:linear-gradient(165deg,var(--orange-mid) 0%,var(--orange-pale) 70%);
+  border-radius:999px 999px 32px 32px;
+}
+.hero__arch{
+  position:relative;z-index:1;aspect-ratio:4/5;overflow:hidden;
+  border-radius:999px 999px 28px 28px;box-shadow:var(--sh-lg);background:var(--orange-pale);
+  margin-top:1.5rem;margin-right:1.25rem;
+}
+.hero__arch .hero__img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;box-shadow:none;transform:scale(1.22);transform-origin:46% 88%}
+.hero__ilus{position:absolute;z-index:2;left:calc(2.75rem + 2px);bottom:0;font-size:.7rem;letter-spacing:.02em;color:var(--gray-400)}
+.hero__scan{
+  position:absolute;z-index:2;left:0;bottom:2.25rem;width:31%;aspect-ratio:1;margin:0;
+  border-radius:20px;overflow:hidden;border:5px solid var(--white);box-shadow:0 16px 44px rgba(26,26,26,.2);
+  animation:float 6.5s ease-in-out infinite;animation-delay:-1.2s;
+}
+.hero__scan img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.hero__media .card-float{z-index:3}
+.hero__media .card-float--free{top:2.6rem;right:-.5rem}
+.hero__media .card-float--doc{left:auto;right:-.25rem;bottom:.25rem}
+@media (max-width:640px){
+  .hero__media{padding:.5rem .5rem 1.5rem 1.25rem}
+  .hero__arch{margin-right:.5rem;aspect-ratio:4/5}
+  .hero__scan{width:30%;bottom:1.9rem;border-width:4px}
+  .hero__ilus{left:1.25rem}
+  .hero__media .card-float--free{top:1.25rem;right:-.25rem}
+  .hero__media .card-float--doc{right:0;bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.hero__scan{animation:none}}
+
 /* ============================================================
    7. BARRA DE CONFIANZA
    ============================================================ */
@@ -944,9 +981,18 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
     </div>
 
     <div class="hero__media" data-reveal data-d="2">
-      <img class="hero__img" src="assets/hero-quicksmile.jpg"
-           alt="La doctora revisa en una tablet la planificación digital en 3D del movimiento de los dientes"
-           width="1000" height="1250" fetchpriority="high">
+      <div class="hero__arch">
+        <img class="hero__img" src="assets/hero-sonrisa.jpg"
+             alt="Paciente sonriendo con un alineador transparente Quick Smile en la mano"
+             width="896" height="1120" fetchpriority="high">
+      </div>
+      <span class="hero__ilus">Imagen ilustrativa</span>
+
+      <figure class="hero__scan">
+        <img src="assets/hero-quicksmile.jpg"
+             alt="Planificación digital en 3D del movimiento de los dientes en una tablet"
+             width="1000" height="1250" loading="lazy">
+      </figure>
 
       <div class="card-float card-float--doc">
         <span class="card-float__ico" aria-hidden="true">

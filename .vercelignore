@@ -1,0 +1,8 @@
+# Material de trabajo y documentos internos: nunca se publican
+contenido-final/
+casos-reales/
+*.xlsx
+*.md
+assets/casos/*.pdf
+.verify/
+.claude/
