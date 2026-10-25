@@ -205,6 +205,11 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
 
 .btn--sm{padding:.72rem 1.3rem;font-size:.88rem}
 .btn--block{width:100%}
+/* Reserva online (Cal.com) */
+.online{margin-bottom:1.6rem}
+.online__note{font-size:.86rem;color:var(--gray-400);text-align:center;margin-top:.7rem}
+.online__or{display:flex;align-items:center;gap:.8rem;margin-top:1.4rem;font-size:.84rem;color:var(--gray-400)}
+.online__or::before,.online__or::after{content:"";flex:1;height:1px;background:var(--gray-200)}
 
 /* ============================================================
    5. HEADER
@@ -1645,6 +1650,14 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
 
           <!-- Sin backend: el formulario no envía nada a ningún servidor.
                Solo compone un mensaje de WhatsApp que el paciente envía él mismo. -->
+          <!-- Reserva online con Cal.com, conectado al Google Calendar de la clínica.
+               Oculto hasta que se configure CAL_LINK en el script del final. -->
+          <div class="online" id="online" hidden>
+            <button type="button" class="btn btn--cta btn--block" id="calBtn">Elegir día y hora</button>
+            <p class="online__note">Ves los huecos libres y reservas al momento.</p>
+            <div class="online__or"><span>o pídela por WhatsApp</span></div>
+          </div>
+
           <form id="form" name="cita" novalidate>
             <div class="field">
               <label for="nombre">Nombre completo</label>
@@ -2087,6 +2100,34 @@ em.key{font-style:italic;color:var(--orange);font-weight:600}
 
   /* ── Año dinámico ── */
   document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* ── Reserva online (Cal.com + Google Calendar de la clínica) ──
+   Pega en CAL_LINK el enlace del tipo de cita, sin "https://cal.com/"
+   (por ejemplo 'dental-one/estudio-ortodoncia'). Vacío = no se muestra. */
+(() => {
+  const CAL_LINK = '';
+  if (!CAL_LINK) return;
+
+  const track = (evento, datos = {}) => {
+    if (window.gtag) window.gtag('event', evento, datos);
+    if (window.fbq) evento === 'reserva_confirmada' ? window.fbq('track', 'Schedule', datos) : window.fbq('trackCustom', evento, datos);
+  };
+
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+  Cal('init', { origin: 'https://cal.com' });
+  Cal('ui', { theme: 'light', styles: { branding: { brandColor: '#C44E1F' } }, hideEventTypeDetails: false, layout: 'month_view' });
+  Cal('on', { action: 'bookingSuccessful', callback: () => track('reserva_confirmada', { origen: 'cal.com' }) });
+
+  const btn = document.getElementById('calBtn');
+  btn.dataset.calLink = CAL_LINK;
+  btn.dataset.calConfig = JSON.stringify({ layout: 'month_view' });
+  btn.addEventListener('click', () => track('reserva_abierta'));
+  document.getElementById('online').hidden = false;
+
+  const intro = document.querySelector('#reservar .head p');
+  if (intro) intro.textContent = 'Elige día y hora y reserva al momento. Si lo prefieres, pídela por WhatsApp.';
 })();
 </script>
 </body>
