@@ -63,7 +63,7 @@
 .ck__btn{font:inherit;font-weight:700;font-size:.9rem;padding:.75rem .5rem;border-radius:999px;border:1.5px solid #C44E1F;background:#fff;color:#C44E1F;cursor:pointer}
 .ck__btn:hover{background:#FFF0EB}
 .ck__btn:focus-visible{outline:3px solid #C44E1F;outline-offset:2px}
-.ck [hidden]{display:none!important}
+.ck[hidden],.ck [hidden]{display:none!important}
 @media (max-width:520px){.ck{left:.6rem;right:.6rem;bottom:.6rem}.ck__btns{grid-template-columns:1fr}}`;
 
   let raiz = null;
